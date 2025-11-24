@@ -1,0 +1,14 @@
+
+{
+	"metrics": {
+		"clients":125,
+		"clientsChange": "+12%",
+		"projects": 85,
+		"projectsChange": "+5%",
+		"revenue": 256000,
+		"revenueLabel": "R$ 256K",
+		"revenueChange": "+18%",
+		"growth": "24%",
+		"growthChange": "+2%"
+	}
+}

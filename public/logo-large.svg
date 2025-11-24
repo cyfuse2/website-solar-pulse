@@ -1,0 +1,27 @@
+<svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Fundo (opcional, pode ser removido para transparência) -->
+  <rect width="200" height="200" fill="transparent"/>
+  
+  <!-- Sol Estilizado -->
+  <circle cx="100" cy="70" r="30" fill="#FFD700"/>
+  
+  <!-- Raios do Sol -->
+  <path d="M100 20 L100 40 M100 100 L100 120 M60 70 L40 70 M160 70 L140 70 M70 40 L56 26 M144 26 L130 40 M70 100 L56 114 M144 114 L130 100" 
+        stroke="#FFD700" stroke-width="6" stroke-linecap="round"/>
+  
+  <!-- Painel Solar (parte superior) -->
+  <rect x="50" y="110" width="100" height="40" rx="4" fill="#0066FF"/>
+  
+  <!-- Linhas do Painel -->
+  <line x1="75" y1="110" x2="75" y2="150" stroke="#00BFFF" stroke-width="2" opacity="0.5"/>
+  <line x1="100" y1="110" x2="100" y2="150" stroke="#00BFFF" stroke-width="2" opacity="0.5"/>
+  <line x1="125" y1="110" x2="125" y2="150" stroke="#00BFFF" stroke-width="2" opacity="0.5"/>
+  <line x1="50" y1="130" x2="150" y2="130" stroke="#00BFFF" stroke-width="2" opacity="0.5"/>
+  
+  <!-- Pulso de Energia (onda) -->
+  <path d="M60 170 Q70 160, 80 170 T100 170 T120 170 T140 170" 
+        stroke="#0066FF" stroke-width="5" fill="none" stroke-linecap="round"/>
+  
+  <!-- Círculo de Energia -->
+  <circle cx="100" cy="170" r="6" fill="#00BFFF"/>
+</svg>

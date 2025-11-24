@@ -1,0 +1,29 @@
+<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Sol Estilizado -->
+  <circle cx="50" cy="35" r="15" fill="#FFD700"/>
+  
+  <!-- Raios do Sol -->
+  <path d="M50 10 L50 20 M50 50 L50 60 M30 35 L20 35 M80 35 L70 35 M35 20 L28 13 M72 13 L65 20 M35 50 L28 57 M72 57 L65 50" 
+        stroke="#FFD700" stroke-width="3" stroke-linecap="round"/>
+  
+  <!-- Painel Solar (parte superior) -->
+  <rect x="25" y="55" width="50" height="20" rx="2" fill="#0066FF"/>
+  
+  <!-- Linhas do Painel -->
+  <line x1="37.5" y1="55" x2="37.5" y2="75" stroke="#00BFFF" stroke-width="1" opacity="0.5"/>
+  <line x1="50" y1="55" x2="50" y2="75" stroke="#00BFFF" stroke-width="1" opacity="0.5"/>
+  <line x1="62.5" y1="55" x2="62.5" y2="75" stroke="#00BFFF" stroke-width="1" opacity="0.5"/>
+  <line x1="25" y1="65" x2="75" y2="65" stroke="#00BFFF" stroke-width="1" opacity="0.5"/>
+  
+  <!-- Pulso de Energia (onda) -->
+  <path d="M30 85 Q35 80, 40 85 T50 85 T60 85 T70 85" 
+        stroke="#0066FF" stroke-width="2.5" fill="none" stroke-linecap="round">
+    <animate attributeName="stroke-dasharray" values="0,100;100,0" dur="2s" repeatCount="indefinite"/>
+  </path>
+  
+  <!-- Círculo de Energia -->
+  <circle cx="50" cy="85" r="3" fill="#00BFFF">
+    <animate attributeName="r" values="3;5;3" dur="2s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="1;0.5;1" dur="2s" repeatCount="indefinite"/>
+  </circle>
+</svg>

@@ -1,0 +1,117 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// Modelo de usuários (autenticação e permissões)
+model User {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @unique
+  password  String   // bcrypt hash
+  role      String   @default("viewer") // admin, manager, editor, viewer
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// Modelo de clientes
+model Client {
+  id        String    @id @default(cuid())
+  name      String
+  email     String?
+  phone     String?
+  cpfCnpj   String?
+  address   String?
+  city      String?
+  state     String?
+  zipCode   String?
+  notes     String?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  projects  Project[]
+}
+
+// Modelo de projetos
+model Project {
+  id          String   @id @default(cuid())
+  client      Client   @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  clientId    String
+  title       String
+  type        String   // Comercial, Residencial, Rural, etc
+  status      String   // Em andamento, Concluído, Em análise, Aprovado
+  description String?
+  value       Float?   // valor do projeto em reais
+  startDate   DateTime?
+  endDate     DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// Modelo de eventos/agenda
+model Event {
+  id          String   @id @default(cuid())
+  title       String
+  description String?
+  date        DateTime
+  time        String?
+  location    String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// Modelo de páginas estáticas
+model Page {
+  id        String   @id @default(cuid())
+  title     String
+  slug      String   @unique
+  content   String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// Modelo de mensagens/contatos
+model Message {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  phone     String?
+  subject   String?
+  message   String
+  status    String   @default("unread") // unread, read, replied
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// Modelo de solicitações de orçamento
+model Quote {
+  id        String   @id @default(cuid())
+  email     String
+  name      String?
+  phone     String?
+  message   String?
+  status    String   @default("pending") // pending, contacted, converted, cancelled
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// Modelo de configurações do site
+model SiteConfig {
+  id            String   @id @default("default")
+  clients       Int      @default(0)
+  clientsChange String   @default("")
+  projects      Int      @default(0)
+  projectsChange String  @default("")
+  revenue       Float    @default(0)
+  revenueLabel  String   @default("")
+  revenueChange String   @default("")
+  growth        String   @default("")
+  growthChange  String   @default("")
+  updatedAt     DateTime @updatedAt
+}
